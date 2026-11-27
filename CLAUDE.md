@@ -5,6 +5,17 @@ Searches are scoped per event.
 Face models are free/open (benchmark pending).
 Biometric data: never log or commit photos, selfies, face crops or embeddings.
 
+## Project context
+
+Snapshots of Linear (2026-11-27). Linear is the source of truth; read the relevant file before working in that area.
+
+- `docs/product.md`: goal, pricing rationale, privacy, requirements, open questions
+- `docs/decisions.md`: stack choices so far and rejected alternatives
+- `docs/models.md`: face model shortlist and license risk
+- `docs/cost-model.md`: Rekognition baseline and self-hosted costs
+- `docs/roadmap.md`: milestones, M1 issues, dependencies
+- `docs/workflow.md`: statuses, labels, issue template
+
 ## Layout
 
 - `packages/core`: shared library `kestrel-core`
