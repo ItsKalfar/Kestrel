@@ -6,7 +6,9 @@ import numpy as np
 import pytest
 from kestrel_core.decode import decode
 from kestrel_core.models import (
+    SFACE_FILE,
     SFACE_TEMPLATE,
+    YUNET_FILE,
     SFace,
     YuNet,
     align,
@@ -15,8 +17,8 @@ from kestrel_core.models import (
 from kestrel_core.pipeline import Detector, Embedder, Face
 
 MODELS = Path(__file__).parents[3] / "models"
-YUNET = MODELS / "face_detection_yunet_2026may.onnx"
-SFACE = MODELS / "face_recognition_sface_2021dec.onnx"
+YUNET = MODELS / YUNET_FILE
+SFACE = MODELS / SFACE_FILE
 needs_weights = pytest.mark.skipif(
     not (YUNET.exists() and SFACE.exists()), reason="weights missing: run `uv run python models/download.py`"
 )

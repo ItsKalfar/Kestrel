@@ -7,13 +7,9 @@ from typing import Annotated
 import boto3
 import typer
 from kestrel_core.events import event_prefix, index_event
-from kestrel_core.models import SFace, YuNet, align
+from kestrel_core.models import MODEL, SFACE_FILE, YUNET_FILE, SFace, YuNet, align
 
 app = typer.Typer(no_args_is_help=True)
-
-YUNET_FILE = "face_detection_yunet_2026may.onnx"
-SFACE_FILE = "face_recognition_sface_2021dec.onnx"
-MODEL = "yunet-2026may+sface-2021dec"
 
 
 @app.callback()

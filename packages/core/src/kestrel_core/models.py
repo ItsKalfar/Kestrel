@@ -20,6 +20,11 @@ SFACE_TEMPLATE = np.array(
 # OpenCV Zoo's sface.py: cosine similarity at or above this means the same person.
 SFACE_COSINE_THRESHOLD = 0.363
 
+# Weight files from models/download.py, and the name stored with every event index they produce.
+YUNET_FILE = "face_detection_yunet_2026may.onnx"
+SFACE_FILE = "face_recognition_sface_2021dec.onnx"
+MODEL = "yunet-2026may+sface-2021dec"
+
 
 def _session(path: str | Path) -> ort.InferenceSession:
     options = ort.SessionOptions()

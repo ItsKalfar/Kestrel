@@ -19,6 +19,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 import numpy as np
+from kestrel_core.search import match_faces
 
 DIM = 512  # widest shortlisted model (AdaFace R100); SFace is 128
 SIZES = (5_000, 20_000, 50_000)
@@ -35,9 +36,7 @@ def make_event(n: int, dim: int = DIM, seed: int = 0) -> np.ndarray:
 
 def search(event: np.ndarray, queries: np.ndarray, threshold: float = 0.4) -> np.ndarray:
     """Faces whose best cosine similarity to any query reaches threshold, best first."""
-    scores = (event @ queries.astype(event.dtype).T).max(axis=1)
-    hits = np.flatnonzero(scores >= threshold)
-    return hits[np.argsort(-scores[hits], kind="stable")]
+    return match_faces(event, queries, threshold)[0]
 
 
 def timed(fn: Callable[[], object], runs: int = RUNS) -> tuple[float, float]:
