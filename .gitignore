@@ -11,6 +11,7 @@ node_modules/
 
 # Never commit these
 .env*
+!.env.example
 *.onnx
 data/
 photos/
