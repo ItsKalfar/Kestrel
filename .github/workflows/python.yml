@@ -23,6 +23,8 @@ jobs:
       - uses: actions/checkout@v7
       # v7 is the newest major tag; setup-uv publishes only full versions after it.
       - uses: astral-sh/setup-uv@v7
+      # pyvips (kestrel-core) loads the system libvips at runtime.
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libvips-dev
       # --all-packages: the root project depends on no member, so a plain sync installs only dev tools.
       - run: uv sync --frozen --all-packages
       - run: uv run ruff check .
