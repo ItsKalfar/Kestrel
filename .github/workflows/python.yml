@@ -27,6 +27,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libvips-dev
       # --all-packages: the root project depends on no member, so a plain sync installs only dev tools.
       - run: uv sync --frozen --all-packages
+      - run: uv run python models/download.py
       - run: uv run ruff check .
       - run: uv run pyright
       # Exit code 5 means "no tests collected".
