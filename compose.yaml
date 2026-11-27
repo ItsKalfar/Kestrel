@@ -1,0 +1,17 @@
+# Local S3-compatible storage for development (SAG-17). Stands in for R2.
+# Start: docker compose up -d   (or: podman compose up -d)
+services:
+  storage:
+    image: docker.io/chrislusf/seaweedfs:4.55
+    command: mini -dir=/data -bucket=kestrel-dev
+    environment:
+      # Local-only keys, matching .env.example. Hardcoded so compose never picks up real R2 keys from .env.
+      AWS_ACCESS_KEY_ID: kestrel-dev
+      AWS_SECRET_ACCESS_KEY: kestrel-dev-secret
+    ports:
+      - "127.0.0.1:8333:8333" # S3 API, localhost only
+    volumes:
+      - seaweedfs:/data
+
+volumes:
+  seaweedfs:
