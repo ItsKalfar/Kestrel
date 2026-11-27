@@ -22,7 +22,9 @@ SFACE_COSINE_THRESHOLD = 0.363
 
 
 def _session(path: str | Path) -> ort.InferenceSession:
-    return ort.InferenceSession(str(path), providers=["CPUExecutionProvider"])
+    options = ort.SessionOptions()
+    options.log_severity_level = 3  # errors only: the SFace file logs one harmless warning per weight
+    return ort.InferenceSession(str(path), options, providers=["CPUExecutionProvider"])
 
 
 class YuNet:
