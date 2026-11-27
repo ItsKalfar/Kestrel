@@ -1,0 +1,31 @@
+name: python
+
+on:
+  push:
+    paths: &paths
+      - "packages/core/**"
+      - "apps/api/**"
+      - "apps/worker/**"
+      - "apps/bench/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".python-version"
+  pull_request:
+    paths: *paths
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # v7 is the newest major tag; setup-uv publishes only full versions after it.
+      - uses: astral-sh/setup-uv@v7
+      # --all-packages: the root project depends on no member, so a plain sync installs only dev tools.
+      - run: uv sync --frozen --all-packages
+      - run: uv run ruff check .
+      - run: uv run pyright
+      # Exit code 5 means "no tests collected".
+      - run: uv run pytest || [ $? -eq 5 ]

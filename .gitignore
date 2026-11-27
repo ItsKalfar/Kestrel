@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# JavaScript
+node_modules/
+.next/
+
+# Never commit these
+.env*
+*.onnx
+data/
+photos/
+selfies/
