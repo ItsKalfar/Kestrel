@@ -38,6 +38,8 @@ Python is a uv workspace (Python 3.14); `apps/web` is a pnpm workspace.
 - `pnpm --filter web <dev|build|lint>`
 - `docker build -f apps/<app>/Dockerfile -t kestrel-<app> .` (`api` and `worker`)
 - `docker compose up -d` (or `podman compose up -d`): local SeaweedFS S3 at `http://localhost:8333` with bucket `kestrel-dev`, standing in for R2. `cp .env.example .env` for its settings; for R2, change only `.env`.
+- `uv run python models/download.py` (face model weights into `models/`, never committed)
+- `uv run --env-file .env --package kestrel-worker kestrel-worker index-event --event <id> <folder>` (index one event's photos)
 
 # Working with Linear issues
 - Read the full Linear issue before starting. Treat Acceptance criteria and Out of scope as binding.
