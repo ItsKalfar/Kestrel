@@ -7,8 +7,9 @@ Searches are scoped to one event, and pricing is flat instead of per request.
 
 Early development. See [docs/roadmap.md](docs/roadmap.md).
 
-- **Works:** face detection (YuNet), alignment and embedding (SFace) on ONNX Runtime, indexing one event's photos from a local folder, and selfie search within an event as a library (`kestrel-core`).
-- **Not yet:** a search API or search CLI (the API only has `/health`), and model benchmarking (the bench CLI only prints its plan). `apps/web` is still the Next.js starter.
+- **Works:** face detection (YuNet), alignment and embedding (SFace) on ONNX Runtime, indexing one event's photos from a local folder, selfie search within an event (`POST /events/{event_id}/search`), and a demo page in `apps/web` to search an event with a selfie.
+- **Not yet:** API keys, rate limits, deletes, a job queue, and model benchmarking (the bench CLI only prints its plan). All known gaps are tracked in Linear (SAG-27).
+- **Not tested:** accuracy across different photos of the same person. So far the selfie was always cut from the indexed photo itself.
 
 ## Requirements
 
@@ -16,6 +17,8 @@ Early development. See [docs/roadmap.md](docs/roadmap.md).
 - libvips (`brew install vips`, or `apt-get install libvips-dev`)
 - Docker or Podman, for local S3 storage
 - Node.js and pnpm, only for `apps/web`
+
+With Podman, use `podman compose` wherever this file says `docker compose`.
 
 ## Quick start
 
@@ -31,18 +34,20 @@ uv run --env-file .env --package kestrel-worker kestrel-worker index-event --eve
 
 To use Cloudflare R2 instead of local storage, change only `.env`.
 
-Run the API:
+Run the API (port 8000, docs at `/docs`):
 
 ```sh
-uv run --package kestrel-api uvicorn kestrel_api.main:app --reload
+uv run --env-file .env --package kestrel-api uvicorn kestrel_api.main:app --reload
 ```
 
-Run the web app:
+In a second terminal, run the demo page:
 
 ```sh
 pnpm install
 pnpm --filter web dev
 ```
+
+Open http://localhost:3000, enter the event ID (`demo` above) and choose a selfie.
 
 ## Layout
 
