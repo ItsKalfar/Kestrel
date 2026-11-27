@@ -7,7 +7,7 @@ Biometric data: never log or commit photos, selfies, face crops or embeddings.
 
 ## Project context
 
-Snapshots of Linear (2026-11-27). Linear is the source of truth; read the relevant file before working in that area.
+Snapshots of Linear; each file states its date. Linear is the source of truth; read the relevant file before working in that area.
 
 - `docs/product.md`: goal, pricing rationale, privacy, requirements, open questions
 - `docs/decisions.md`: stack choices so far and rejected alternatives

@@ -1,6 +1,6 @@
 # Workflow and conventions
 
-> Snapshot of Linear, 2026-11-27. Source: the "Workflow and conventions" document and team settings.
+> Snapshot of Linear, 2026-11-28. Source: the "Workflow and conventions" document and team settings.
 > The rules for working on an issue are in [CLAUDE.md](../CLAUDE.md).
 
 ## Focus
@@ -10,14 +10,10 @@ Kestrel is High priority, In Progress and primary. Other projects get at most tw
 
 ## Statuses
 
-Intended flow: Backlog, Needs Spec, Ready for Agent, Todo, In Progress, In Review, Done, Canceled.
+Flow: Backlog, Needs Spec, Ready for Agent, Todo, In Progress, In Review, Done. Also Canceled and Duplicate.
 
 - **Needs Spec:** the idea exists but acceptance criteria are missing.
 - **Ready for Agent:** fully specified and labeled `agent-ok`. Only these get delegated.
-
-**Gap:** the team currently has Backlog, Todo, In Progress, In Review, Done, Canceled and Duplicate.
-`Needs Spec` and `Ready for Agent` do not exist yet and must be added by hand in the team workflow settings.
-Until then, the CLAUDE.md step "move it to Needs Spec" cannot be done: comment on the issue and say so.
 
 ## Labels
 
